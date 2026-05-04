@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Stress · Grades 8 & 9 · SBF Wellness</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #f6f3ef;
+  --card:     #ffffff;
+  --card2:    #faf8f5;
+  --border:   #e5e0d8;
+  --border2:  #d0c8bc;
+  --ink:      #1e1a16;
+  --ink2:     #4a4440;
+  --ink3:     #8a8278;
+  --red:      #b83030;
+  --red-l:    #fdf0f0;
+  --red-b:    rgba(184,48,48,0.15);
+  --teal:     #0c7c60;
+  --teal-l:   #eef7f4;
+  --teal-b:   rgba(12,124,96,0.15);
+  --amber:    #a86010;
+  --amber-l:  #fdf5e8;
+  --amber-b:  rgba(168,96,16,0.15);
+  --purple:   #6040b0;
+  --purple-l: #f2eefb;
+  --purple-b: rgba(96,64,176,0.15);
+  --navy:     #204898;
+  --navy-l:   #edf1fa;
+  --sage:     #3a6e42;
+  --sage-l:   #eef5ef;
+  --pink:     #9c3468;
+  --pink-l:   #faeef4;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Figtree', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PROGRESS ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 4px; background: var(--border); z-index: 200;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--teal));
+  width: 0%; transition: width 0.5s ease;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: fixed; top: 4px; left: 0; right: 0;
+  display: none; align-items: center; justify-content: space-between;
+  padding: 10px 24px;
+  background: rgba(246,243,239,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+.site-header.show { display: flex; }
+.hdr-logo { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); }
+.hdr-mid { font-size: 13px; font-weight: 600; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
+.hdr-grade { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: var(--red-l); color: var(--red); border: 1px solid var(--red-b); }
+.hdr-right { width: 80px; }
+
+/* ── VIEWS ── */
+.view { display: none; min-height: 100vh; }
+
+/* ── GRADE SELECT ── */
+.gs-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 18px; }
+.gs-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(30px, 5.5vw, 50px);
+  line-height: 1.1; text-align: center; margin-bottom: 10px; color: var(--ink);
+}
+.gs-title em { font-style: italic; color: var(--red); }
+.gs-sub { font-size: 15px; color: var(--ink3); text-align: center; max-width: 360px; line-height: 1.6; margin-bottom: 40px; }
+.gs-cards { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; }
+.gs-card {
+  padding: 18px 22px; border-radius: 14px;
+  background: var(--card); border: 1.5px solid var(--border2);
+  cursor: pointer; transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.gs-card:hover { border-color: var(--red); transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,0,0,0.09); }
+.gs-card h3 { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); margin-bottom: 3px; }
+.gs-card p { font-size: 12px; color: var(--ink3); }
+.gs-arrow { font-size: 18px; color: var(--ink3); transition: all 0.2s; }
+.gs-card:hover .gs-arrow { color: var(--red); transform: translateX(3px); }
+
+/* ── SCREEN WRAPPER ── */
+.screen-wrap {
+  max-width: 700px; margin: 0 auto;
+  padding: 80px 24px 64px;
+  animation: fadeUp 0.4s ease both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── CHIPS ── */
+.chip {
+  display: inline-flex; align-items: center;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+}
+.chip.red    { background: var(--red-l);    color: var(--red);    border: 1px solid var(--red-b); }
+.chip.teal   { background: var(--teal-l);   color: var(--teal);   border: 1px solid var(--teal-b); }
+.chip.amber  { background: var(--amber-l);  color: var(--amber);  border: 1px solid var(--amber-b); }
+.chip.purple { background: var(--purple-l); color: var(--purple); border: 1px solid var(--purple-b); }
+.chip.navy   { background: var(--navy-l);   color: var(--navy);   border: 1px solid rgba(32,72,152,0.15); }
+.chip.sage   { background: var(--sage-l);   color: var(--sage);   border: 1px solid rgba(58,110,66,0.15); }
+.chip.pink   { background: var(--pink-l);   color: var(--pink);   border: 1px solid rgba(156,52,104,0.15); }
+
+/* ── TYPOGRAPHY ── */
+.screen-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.15; margin-bottom: 14px; color: var(--ink);
+}
+.screen-title em { font-style: italic; color: var(--red); }
+.screen-title .c-teal { color: var(--teal); }
+.body-text { font-size: 15px; color: var(--ink2); line-height: 1.75; margin-bottom: 18px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.card.bl-red    { border-left: 3px solid var(--red); }
+.card.bl-teal   { border-left: 3px solid var(--teal); }
+.card.bl-amber  { border-left: 3px solid var(--amber); }
+.card.bl-purple { border-left: 3px solid var(--purple); }
+.card.bl-navy   { border-left: 3px solid var(--navy); }
+.card-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
+.card-eyebrow.red    { color: var(--red); }
+.card-eyebrow.teal   { color: var(--teal); }
+.card-eyebrow.amber  { color: var(--amber); }
+.card-eyebrow.purple { color: var(--purple); }
+.card-eyebrow.navy   { color: var(--navy); }
+.card-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.card-body  { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+.callout {
+  padding: 16px 20px; border-radius: 12px; margin: 16px 0;
+  font-size: 14px; font-style: italic; line-height: 1.65; color: var(--ink2);
+}
+.callout.warm  { background: var(--card2); border: 1px solid var(--border); }
+.callout.teal  { background: var(--teal-l); border: 1px solid var(--teal-b); }
+.callout.amber { background: var(--amber-l); border: 1px solid var(--amber-b); }
+
+/* ── EMOTION GRID ── */
+.emotion-hint { font-size: 12px; color: var(--ink3); margin-bottom: 12px; }
+.emotion-hint strong { color: var(--teal); font-weight: 700; }
+.emotion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 16px; }
+@media (max-width: 460px) { .emotion-grid { grid-template-columns: repeat(3, 1fr); } }
+.em-btn {
+  border: 1.5px solid var(--border); border-radius: 11px;
+  padding: 12px 6px; cursor: pointer; background: var(--card);
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  transition: all 0.18s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  user-select: none;
+}
+.em-btn:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.07); }
+.em-btn.sel { border-color: var(--teal); background: var(--teal-l); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(12,124,96,0.12); }
+.em-btn.dimmed { opacity: 0.38; pointer-events: none; }
+.em-icon  { font-size: 22px; }
+.em-label { font-size: 10px; font-weight: 600; color: var(--ink3); }
+.em-btn.sel .em-label { color: var(--teal); }
+
+.em-response {
+  padding: 14px 18px; border-radius: 10px;
+  background: var(--teal-l); border: 1px solid var(--teal-b);
+  font-size: 13px; color: var(--ink2); line-height: 1.65;
+  display: none; margin-bottom: 12px;
+}
+.em-response.show { display: block; }
+
+.dbt-box {
+  padding: 16px 20px; border-radius: 12px;
+  background: var(--purple-l); border: 1px solid var(--purple-b);
+  font-size: 13px; color: var(--ink2); line-height: 1.7;
+  display: none; margin-bottom: 12px;
+}
+.dbt-box.show { display: block; }
+.dbt-box strong { color: var(--purple); display: block; margin-bottom: 5px; font-size: 13px; }
+
+/* ── ENERGY MAP ── */
+.emap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.emap-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+.emap-sub   { font-size: 12px; color: var(--ink3); margin-bottom: 18px; }
+.em-row {
+  display: grid; grid-template-columns: 1fr 80px;
+  gap: 10px; align-items: center;
+  padding: 11px 13px; margin-bottom: 8px;
+  background: var(--card2); border: 1px solid var(--border); border-radius: 9px;
+  transition: border-color 0.2s;
+}
+.em-row:focus-within { border-color: var(--border2); }
+.em-row-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.em-row-name input { background: none; border: none; outline: none; color: var(--ink); font-size: 13px; font-weight: 600; font-family: 'Figtree', sans-serif; width: 100%; }
+.em-row-name input::placeholder { color: var(--ink3); }
+.em-toggle { display: flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.em-toggle button {
+  flex: 1; padding: 5px 0; font-size: 12px; font-weight: 700;
+  border: none; background: transparent; cursor: pointer;
+  color: var(--ink3); font-family: 'Figtree', sans-serif; transition: all 0.15s;
+}
+.em-toggle button.ap { background: var(--teal-l); color: var(--teal); }
+.em-toggle button.am { background: var(--red-l);  color: var(--red); }
+.em-slider-row { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
+.em-slider-label { font-size: 10px; color: var(--ink3); white-space: nowrap; }
+.em-slider { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 2px; background: var(--border2); outline: none; }
+.em-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--red); cursor: pointer; border: 2px solid var(--card); }
+.em-pct { font-size: 11px; font-weight: 700; color: var(--red); min-width: 32px; text-align: right; }
+
+.em-suggestions { display: none; margin-top: 18px; }
+.em-suggestions.show { display: block; }
+.em-sug-head { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+.em-sug-item {
+  padding: 13px 15px; margin-bottom: 9px;
+  border-radius: 0 9px 9px 0; border: 1px solid var(--border);
+  background: var(--card2); font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.em-sug-item.c-teal   { border-left: 3px solid var(--teal); }
+.em-sug-item.c-amber  { border-left: 3px solid var(--amber); }
+.em-sug-item.c-red    { border-left: 3px solid var(--red); }
+.em-sug-item.c-purple { border-left: 3px solid var(--purple); }
+.em-sug-area { font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 4px; }
+.em-sug-area.c-teal   { color: var(--teal); }
+.em-sug-area.c-amber  { color: var(--amber); }
+.em-sug-area.c-red    { color: var(--red); }
+.em-sug-area.c-purple { color: var(--purple); }
+
+/* ── BRAIN CHARACTERS ── */
+.brain-chars { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.bchar {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 15px 17px; border-radius: 11px;
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  opacity: 0; transform: translateX(-12px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.bchar.show { opacity: 1; transform: translateX(0); }
+.bchar-icon  { font-size: 26px; flex-shrink: 0; margin-top: 1px; }
+.bchar-name  { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+.bchar-text  { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+/* ── SCENARIOS ── */
+.scenario {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.scenario-head {
+  background: linear-gradient(135deg, #ede8e0, #e4ddd4);
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.scenario-label { font-size: 9px; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; color: var(--purple); margin-bottom: 6px; }
+.scenario-title { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--ink); line-height: 1.3; }
+.scenario-story { padding: 16px 20px; font-size: 13.5px; color: var(--ink2); line-height: 1.75; border-bottom: 1px solid var(--border); }
+.scenario-q     { padding: 12px 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); }
+.scenario-choices { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 7px; }
+.choice {
+  padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 9px;
+  cursor: pointer; background: var(--card2); color: var(--ink);
+  font-size: 13px; font-weight: 500; text-align: left;
+  display: flex; align-items: flex-start; gap: 9px; line-height: 1.5;
+  font-family: 'Figtree', sans-serif; transition: all 0.18s;
+}
+.choice:hover:not([disabled]) { border-color: var(--purple); background: var(--purple-l); }
+.choice[disabled] { cursor: default; }
+.choice.correct  { border-color: var(--teal);   background: var(--teal-l); }
+.choice.wrong    { border-color: var(--red);    background: var(--red-l);  opacity: 0.6; }
+.choice.dimmed   { opacity: 0.35; pointer-events: none; }
+.choice-letter {
+  width: 21px; height: 21px; border-radius: 50%;
+  background: var(--border); color: var(--ink3);
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.choice.correct .choice-letter { background: var(--teal); color: #fff; }
+.choice.wrong   .choice-letter { background: var(--red);  color: #fff; }
+.scenario-feedback { display: none; padding: 13px 20px 16px; border-top: 1px solid var(--border); }
+.scenario-feedback.show { display: block; }
+.fb-correct { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 5px; }
+.fb-wrong   { font-size: 13px; font-weight: 700; color: var(--red);  margin-bottom: 5px; }
+.fb-body    { font-size: 12.5px; color: var(--ink2); line-height: 1.65; }
+
+/* ── BREATHING TOOL ── */
+.breath-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px 22px; text-align: center; margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.breath-ring-wrap { position: relative; width: 150px; height: 150px; margin: 20px auto; }
+.breath-ring {
+  width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(12,124,96,0.10) 0%, rgba(12,124,96,0.02) 70%);
+  border: 2px solid rgba(12,124,96,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: all 4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.breath-ring.expand {
+  transform: scale(1.45);
+  background: radial-gradient(circle, rgba(12,124,96,0.18) 0%, rgba(12,124,96,0.04) 70%);
+  border-color: var(--teal);
+  box-shadow: 0 0 32px rgba(12,124,96,0.15);
+}
+.breath-ring.hold   { transform: scale(1.45); }
+.breath-ring.shrink {
+  transform: scale(1);
+  background: radial-gradient(circle, rgba(12,124,96,0.05) 0%, transparent 70%);
+  border-color: rgba(12,124,96,0.15);
+}
+.breath-num   { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1; }
+.breath-word  { font-size: 12px; font-weight: 600; color: var(--teal); margin-top: 3px; }
+.breath-phase { font-size: 13px; color: var(--ink3); margin-bottom: 16px; min-height: 18px; }
+.breath-start-btn {
+  padding: 11px 28px; border-radius: 28px;
+  background: var(--teal); color: #fff;
+  font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+  font-family: 'Figtree', sans-serif; transition: all 0.18s;
+}
+.breath-start-btn:hover { background: #0a6650; transform: translateY(-1px); }
+.breath-done {
+  display: none; margin-top: 14px; padding: 12px 16px;
+  border-radius: 9px; background: var(--teal-l); border: 1px solid var(--teal-b);
+  font-size: 13px; color: var(--teal); font-weight: 600;
+}
+.breath-done.show { display: block; }
+
+/* ── GLITTER JAR (static reference) ── */
+.jar-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+/* ── BODY SCAN ── */
+.bscan-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.bscan-steps { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+.bscan-step {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 12px 15px; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--card2); cursor: pointer; transition: all 0.18s;
+}
+.bscan-step:hover { border-color: var(--border2); }
+.bscan-step.active { border-color: var(--teal); background: var(--teal-l); }
+.bscan-step.done   { border-color: var(--teal); opacity: 0.55; }
+.bscan-num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--border); font-size: 11px; font-weight: 700; color: var(--ink3);
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.bscan-step.active .bscan-num { background: var(--teal); color: #fff; }
+.bscan-step.done   .bscan-num::after { content: '✓'; }
+.bscan-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.bscan-text strong { color: var(--ink); font-size: 13px; }
+.bscan-detail { font-size: 12px; color: var(--teal); margin-top: 3px; display: none; }
+.bscan-step.active .bscan-detail { display: block; }
+.bscan-done {
+  display: none; margin-top: 12px; padding: 12px 16px;
+  border-radius: 9px; background: var(--teal-l); border: 1px solid var(--teal-b);
+  font-size: 13px; color: var(--teal); font-weight: 600;
+}
+.bscan-done.show { display: block; }
+
+/* ── VISUALISATION ── */
+.viz-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.viz-scene {
+  /* intentionally dark — cinematic meditation panel */
+  background: linear-gradient(180deg, #162038 0%, #0e1828 50%, #0d2018 100%);
+  border-radius: 12px; padding: 32px 24px; text-align: center;
+  min-height: 170px; display: flex; align-items: center; justify-content: center;
+  margin: 14px 0; position: relative; overflow: hidden;
+}
+.viz-scene::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(12,124,96,0.08) 0%, transparent 65%);
+}
+.viz-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px; color: #dde8f5; line-height: 1.55;
+  opacity: 0; transition: opacity 0.7s ease; position: relative; z-index: 1;
+}
+.viz-text.show { opacity: 1; }
+.viz-nav { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.viz-nav-btn {
+  padding: 9px 20px; border-radius: 20px;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--ink2); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: 'Figtree', sans-serif; transition: all 0.18s;
+}
+.viz-nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+.viz-nav-btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+.viz-nav-btn.primary:hover { background: #0a6650; }
+.viz-nav-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+.viz-dots { display: flex; gap: 5px; }
+.viz-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border2); transition: background 0.25s; }
+.viz-dot.active { background: var(--teal); }
+.viz-complete {
+  display: none; margin-top: 12px; padding: 12px 16px;
+  border-radius: 9px; background: var(--purple-l); border: 1px solid var(--purple-b);
+  font-size: 13px; color: var(--purple); font-weight: 600;
+}
+.viz-complete.show { display: block; }
+
+/* ── JOURNALLING ── */
+.journal-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.journal-prompts { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.journal-prompt { padding: 14px; background: var(--card2); border: 1px solid var(--border); border-radius: 10px; }
+.jp-q { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.jp-input {
+  width: 100%; min-height: 58px;
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 7px; padding: 9px 12px;
+  color: var(--ink); font-size: 13px; font-family: 'Figtree', sans-serif;
+  resize: vertical; outline: none; line-height: 1.6; transition: border-color 0.18s;
+}
+.jp-input:focus { border-color: var(--teal); }
+.jp-input::placeholder { color: var(--ink3); }
+
+/* ── EXAM STRATEGY GRID ── */
+.strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 460px) { .strategy-grid { grid-template-columns: 1fr; } }
+.strat-card { padding: 15px; background: var(--card); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.strat-num  { font-size: 20px; font-weight: 800; color: var(--border2); margin-bottom: 5px; }
+.strat-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.strat-body  { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+/* ── CORTISOL BARS ── */
+.cortisol-card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 16px 18px; margin: 14px 0; }
+.cort-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.cort-name { font-size: 12px; font-weight: 600; color: var(--ink2); }
+.cort-val  { font-size: 12px; font-weight: 700; }
+.cort-bar  { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+.cort-fill { height: 100%; border-radius: 4px; }
+
+/* ── BADGE ── */
+.badge-wrap {
+  min-height: 80vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.badge-ring {
+  width: 130px; height: 130px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(12,124,96,0.12) 0%, transparent 70%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 22px; animation: ringPulse 2.5s ease infinite;
+  position: relative;
+}
+.badge-ring::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  background: conic-gradient(var(--teal), var(--red), var(--teal));
+  -webkit-mask: radial-gradient(circle, transparent 62px, black 63px);
+  mask: radial-gradient(circle, transparent 62px, black 63px);
+  animation: ringRotate 5s linear infinite;
+}
+@keyframes ringPulse { 0%,100% { box-shadow: 0 0 16px rgba(12,124,96,0.12); } 50% { box-shadow: 0 0 32px rgba(12,124,96,0.25); } }
+@keyframes ringRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.badge-icon  { font-size: 52px; }
+.badge-title { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--ink); margin-bottom: 8px; }
+.badge-sub   { font-size: 14px; color: var(--ink3); max-width: 340px; line-height: 1.65; margin-bottom: 28px; }
+.takeaways   { width: 100%; max-width: 420px; text-align: left; display: flex; flex-direction: column; gap: 7px; margin-bottom: 28px; }
+.takeaway    {
+  display: flex; gap: 11px; align-items: flex-start;
+  padding: 11px 15px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 9px; font-size: 13px; color: var(--ink2);
+}
+.takeaway::before { content: '→'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* ── BUTTONS ── */
+.btn-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
+.btn-back {
+  padding: 10px 20px; border-radius: 20px;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--ink3); font-size: 13px; cursor: pointer;
+  font-family: 'Figtree', sans-serif; transition: all 0.18s;
+}
+.btn-back:hover { border-color: var(--ink2); color: var(--ink2); }
+.btn-next {
+  padding: 11px 26px; border-radius: 26px;
+  background: var(--red); color: #fff;
+  font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+  font-family: 'Figtree', sans-serif; transition: all 0.18s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.btn-next:hover { background: #982020; transform: translateY(-1px); }
+.btn-next:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.btn-cta {
+  padding: 13px 32px; border-radius: 28px;
+  background: var(--red); color: #fff;
+  font-size: 14px; font-weight: 700; border: none; cursor: pointer;
+  font-family: 'Figtree', sans-serif; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 20px;
+}
+.btn-cta:hover { background: #982020; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(184,48,48,0.2); }
+.btn-cta.teal { background: var(--teal); }
+.btn-cta.teal:hover { background: #0a6650; box-shadow: 0 6px 20px rgba(12,124,96,0.2); }
+.btn-reveal {
+  padding: 11px 26px; border-radius: 26px;
+  background: var(--red); color: #fff;
+  font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+  font-family: 'Figtree', sans-serif; transition: all 0.18s; margin-top: 4px;
+}
+.btn-reveal:hover { background: #982020; transform: translateY(-1px); }
+
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* ── REFLECTION ── */
+.reflection-input {
+  width: 100%; min-height: 80px;
+  background: var(--card); border: 1.5px solid var(--border2);
+  border-radius: 11px; padding: 13px 16px;
+  color: var(--ink); font-size: 14px; font-family: 'Figtree', sans-serif;
+  resize: vertical; outline: none; transition: border-color 0.18s; line-height: 1.6;
+}
+.reflection-input:focus { border-color: var(--teal); }
+.reflection-input::placeholder { color: var(--ink3); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<header class="site-header" id="hdr">
+  <div class="hdr-logo">SBF · Wellness</div>
+  <div class="hdr-mid">Exam Stress <span class="hdr-grade" id="hdrGrade"></span></div>
+  <div class="hdr-right"></div>
+</header>
+
+<!-- ══════════════════════ GRADE SELECT ══════════════════════ -->
+<div id="view-grade" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;animation:fadeUp 0.5s ease both">
+  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;animation:fadeUp 0.5s ease both">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px">SBF Wellness · Exam Stress</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(30px,5.5vw,50px);line-height:1.1;text-align:center;margin-bottom:10px;color:var(--ink)">When your brain thinks<br>the exam is a <em style="font-style:italic;color:var(--red)">lion.</em></h1>
+    <p style="font-size:17px;font-weight:700;color:var(--red);text-align:center;margin-bottom:8px">Grades 8 & 9</p>
+    <p style="font-size:14px;color:var(--ink3);text-align:center;max-width:360px;line-height:1.6;margin-bottom:40px">A wellness course on exam stress, pressure, and coping.</p>
+    <button onclick="startCourse('8-9')" style="padding:14px 36px;border-radius:30px;background:var(--red);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:'Figtree',sans-serif;transition:all 0.2s;box-shadow:0 4px 16px rgba(184,48,48,0.2)" onmouseover="this.style.background='#982020'" onmouseout="this.style.background='var(--red)'">Start course →</button>
+  </div>
+</div>
+<!-- ══════════════════════ MAIN COURSE VIEW ══════════════════════ --><!-- ══════════════════════ MAIN COURSE VIEW ══════════════════════ -->
+<div id="view-course" style="display:none">
+  <div class="screen-wrap" id="screenWrap"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let grade = null;
+let step = 0;
+let selectedEmotions = [];
+let breathActive = false, breathTimer = null, breathPhase = 0, breathCycles = 0, breathCount = 0;
+let vizIdx = 0, vizScenes = [];
+let scanStep = -1;
+const TOTAL_STEPS = 13;
+
+// GRADE CONTENT
+// ═══════════════════════════════════════════════════════
+const content = {
+  '8-9': {
+    label: 'Gr 8 & 9',
+    s1: {
+      label: 'Grade 8 Scenario',
+      title: 'Zanele gets her maths test back.',
+      story: 'Zanele studied for her maths test. She felt okay the night before. When she gets it back today, she sees a 48%. She goes completely still. She stares at the mark. The class is noisy around her — people comparing marks, laughing. She can\'t move. She can\'t speak. Her mind goes blank and she feels like she can\'t breathe properly.',
+      q: 'What is happening to Zanele\'s body and brain right now?',
+      choices: [
+        { t: 'She\'s being dramatic. A 48% isn\'t that bad for a first test.',              correct: false, fb: 'Her reaction isn\'t drama — it\'s her nervous system responding to a perceived threat. Amy doesn\'t measure how "bad" something is. She just detects danger and fires.' },
+        { t: 'She\'s in a freeze response — Amy fired at the disappointment and The Professor went offline.',  correct: true,  fb: 'Exactly right. Zanele\'s amygdala (Amy) interpreted the mark as a threat. Her thinking brain (The Professor) went offline. The stillness, the blank mind, the inability to breathe properly — these are all signs of a freeze response. She isn\'t being weak. She\'s having a biological reaction.' },
+        { t: 'She failed because she didn\'t study enough.',                                correct: false, fb: 'The scenario tells us she did study. The result is disappointing, but the physical reaction she\'s having is a stress response — separate from how much she studied.' },
+        { t: 'She needs to toughen up and move on.',                                       correct: false, fb: '"Toughen up" isn\'t a tool. You can\'t override a freeze response with willpower. You need a regulation technique to bring The Professor back online first.' },
+      ], correct: 1
+    },
+    s2: {
+      label: 'Grade 9 Scenario',
+      title: 'Sipho can\'t stop scrolling the night before a test.',
+      story: 'It\'s 10:30pm. Sipho has a Life Science test tomorrow. His notes are open. He\'s been sitting at his desk for an hour but he\'s been on TikTok for most of it. He knows he should study. He keeps telling himself he\'ll start in "5 more minutes." His heart feels restless. He can\'t seem to settle. He feels guilty but he also can\'t stop.',
+      q: 'What is most likely happening to Sipho?',
+      choices: [
+        { t: 'He\'s lazy and doesn\'t care about the test.',                               correct: false, fb: 'If he didn\'t care, he wouldn\'t feel guilty. The guilt is a signal that he does care. The scrolling is avoidance — a flight response from the anxiety of studying under pressure.' },
+        { t: 'He\'s in a flight response — his brain is trying to escape the discomfort of pressure by going somewhere easier.',  correct: true,  fb: 'Yes. This is the flight response playing out in a modern way. Amy detected the threat of the test and the studying pressure, and his brain found an easier place to be. TikTok is low-threat. The test is high-threat. Amy prefers low-threat. He isn\'t weak — his alarm system is just misfiring.' },
+        { t: 'He needs to just put the phone down. It\'s that simple.',                    correct: false, fb: 'If it were that simple, he would have. Amy is running and The Professor is partly offline. Telling himself to "just stop" is asking The Professor to override Amy with willpower alone — which doesn\'t work well when the alarm is already active.' },
+        { t: 'Social media is the problem. He should delete TikTok.',                      correct: false, fb: 'The platform isn\'t the root cause — the anxiety is. Deleting TikTok wouldn\'t remove the feeling that drives the avoidance. He needs a regulation tool to calm Amy first, then study from a steadier place.' },
+      ], correct: 1
+    },
+    s3: {
+      label: 'Grade 8/9 — The Full Picture',
+      title: 'Kefilwe\'s energy map is completely out of balance.',
+      story: 'Two weeks before her June tests, Kefilwe\'s life looks like this: studying until late every night, barely sleeping, skipping sport, not seeing friends. She thought cutting everything else would help her perform better. But this morning she sat down to revise a chapter she studied three days ago — and could barely remember any of it. Yesterday she cried on the taxi and didn\'t know why.',
+      q: 'What does the brain science tell us about what\'s happening to Kefilwe?',
+      choices: [
+        { t: 'She should study even harder. Forgetting means she hasn\'t done enough.',     correct: false, fb: 'Studying harder in a depleted state adds more information to a system that\'s struggling to file what\'s already there. More of the same won\'t fix this.' },
+        { t: 'She\'s just anxious. It\'ll pass after exams.',                               correct: false, fb: 'The tears on the taxi and the forgetting are signs that her body is under real physiological strain. "It\'ll pass" doesn\'t address what\'s actually happening — or prevent it from getting worse before the tests.' },
+        { t: 'Chronic cortisol from weeks of imbalance is shrinking Hippo — that\'s why she\'s forgetting work she\'s already done. The tears are her body releasing weeks of stress hormones.', correct: true, fb: 'Exactly. This is what happens when cortisol runs on tap without recovery. Hippo — the memory keeper — gets damaged by prolonged cortisol. The forgetting isn\'t a studying problem. It\'s a physiological one. And the tears are not weakness. They\'re a nervous system releasing accumulated pressure.' },
+        { t: 'She should take a full week off studying to recover.',                        correct: false, fb: 'A full week off isn\'t the answer with tests approaching. The answer is recovering the balance — sleep, one thing that gives energy each day, movement — while continuing to study in shorter, better-quality sessions.' },
+      ], correct: 2
+    },
+    wp1: { type: 'glitter', chip: 'Your glitter jar', title: 'You are the glitter jar.' },
+    wp2: { type: 'bodyscan', chip: 'Body scan', title: 'A full-body reset.' },
+    vizScenes: [], journalPrompts: []
+  }
+};
+
+// ═══════════════════════════════════════════════════════
+// EMOTION DATA
+// ═══════════════════════════════════════════════════════
+const emoResponses = {
+  Overwhelmed: 'Overwhelm is often Amy firing at the sheer size of everything at once. You\'re in exactly the right place.',
+  Anxious:     'Anxiety is Amy on high alert — your brain is already in threat-detection mode. This course will help you work with that.',
+  Numb:        'Numbness is often the freeze response — your brain\'s way of shutting down when the demand feels too big. It\'s a real stress response, not laziness.',
+  Tired:       'Exhaustion is one of the clearest signs that cortisol has been running too high for too long. Hippo feels this the most.',
+  Okay:        'A solid starting place. These tools matter even from "okay" — so you have them ready when okay gets harder.',
+  Motivated:   'That energy is cortisol working for you. The goal is keeping it in that useful range when the pressure builds.',
+  Scared:      'Fear is Amy doing her job. She thinks this is a real threat. By the end of this course, you\'ll know how to tell her otherwise.',
+  Good:        'A great place to start. These tools are yours to carry — especially for when good gets harder.',
+};
+
+const opposingPairs = [
+  ['Overwhelmed','Okay'],['Overwhelmed','Good'],['Overwhelmed','Motivated'],
+  ['Anxious','Okay'],['Anxious','Good'],['Anxious','Motivated'],
+  ['Scared','Good'],['Scared','Motivated'],['Scared','Okay'],
+  ['Numb','Motivated'],['Numb','Good'],['Tired','Motivated'],['Tired','Good'],
+];
+
+function hasOpposing(arr) {
+  for (const [a, b] of opposingPairs) {
+    if (arr.includes(a) && arr.includes(b)) return true;
+  }
+  return false;
+}
+
+// ═══════════════════════════════════════════════════════
+// ROUTING
+// ═══════════════════════════════════════════════════════
+function startCourse(g) {
+  grade = g;
+  document.getElementById('view-grade').style.display = 'none';
+  document.getElementById('view-course').style.display = 'block';
+  document.getElementById('hdr').classList.add('show');
+  document.getElementById('hdrGrade').textContent = 'Gr 8 & 9';
+  step = 0;
+  renderStep();
+}
+
+function goTo(n) {
+  step = n;
+  renderStep();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  document.getElementById('prog').style.width = ((step / TOTAL_STEPS) * 100) + '%';
+}
+
+// ═══════════════════════════════════════════════════════
+// STEP RENDERER
+// ═══════════════════════════════════════════════════════
+function renderStep() {
+  updateProgress();
+  const wrap = document.getElementById('screenWrap');
+  wrap.innerHTML = '';
+  wrap.style.animation = 'none';
+  wrap.offsetHeight; // reflow
+  wrap.style.animation = '';
+
+  const g = content[grade];
+
+  switch (step) {
+    case 0:  return renderCheckin(wrap);
+    case 1:  return renderHook(wrap);
+    case 2:  return renderEnergyMap(wrap);
+    case 3:  return renderBrainScience(wrap);
+    case 4:  return renderScenario(wrap, g.s1, 4, 5, 'Scenario 1 of 3');
+    case 5:  return renderRegulation(wrap);
+    case 6:  return renderWP1(wrap, g);
+    case 7:  return renderScenario(wrap, g.s2, 7, 8, 'Scenario 2 of 3');
+    case 8:  return renderExamStrategy(wrap);
+    case 9:  return renderScenario(wrap, g.s3, 9, 10, 'Scenario 3 of 3');
+    case 10: return renderWP2(wrap, g);
+    case 11: return renderReflection(wrap);
+    case 12: return renderBadge(wrap);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 0 — CHECK-IN
+// ═══════════════════════════════════════════════════════
+function renderCheckin(wrap) {
+  wrap.innerHTML = `
+    <div class="chip teal">Before we start</div>
+    <h1 class="screen-title">How are you feeling <em>right now?</em></h1>
+    <p class="body-text">Be honest. There's no wrong answer. You can choose up to three — even if they seem to contradict each other.</p>
+    <p class="emotion-hint" id="emoHint"><strong id="emoCount">0 selected</strong> — choose up to 3</p>
+    <div class="emotion-grid">
+      ${[['😮‍💨','Overwhelmed'],['😰','Anxious'],['😶','Numb'],['😴','Tired'],['😐','Okay'],['💪','Motivated'],['😨','Scared'],['😊','Good']]
+        .map(([icon,name]) => `<button class="em-btn" data-emo="${name}" onclick="toggleEmo(this,'${name}')"><span class="em-icon">${icon}</span><span class="em-label">${name}</span></button>`).join('')}
+    </div>
+    <div class="em-response" id="emoResp"></div>
+    <div class="dbt-box" id="dbtBox"><strong id="dbtHead"></strong><span id="dbtBody"></span></div>
+    <div class="btn-nav">
+      <div></div>
+      <button class="btn-next" id="nextBtn0" onclick="goTo(1)" disabled>Continue →</button>
+    </div>`;
+  selectedEmotions = [];
+}
+
+function toggleEmo(el, name) {
+  const already = el.classList.contains('sel');
+  if (!already && selectedEmotions.length >= 3) return;
+
+  if (already) {
+    el.classList.remove('sel');
+    selectedEmotions = selectedEmotions.filter(e => e !== name);
+  } else {
+    el.classList.add('sel');
+    selectedEmotions.push(name);
+  }
+
+  // dim unselected when at 3
+  document.querySelectorAll('.em-btn').forEach(b => {
+    b.classList.toggle('dimmed', selectedEmotions.length >= 3 && !b.classList.contains('sel'));
+  });
+
+  // count
+  const cnt = document.getElementById('emoCount');
+  cnt.textContent = selectedEmotions.length === 0 ? '0 selected'
+    : selectedEmotions.length === 3 ? '3 selected — maximum reached'
+    : `${selectedEmotions.length} selected`;
+
+  // response for last
+  const respEl = document.getElementById('emoResp');
+  if (selectedEmotions.length > 0) {
+    const last = selectedEmotions[selectedEmotions.length - 1];
+    respEl.textContent = emoResponses[last];
+    respEl.classList.add('show');
+  } else {
+    respEl.classList.remove('show');
+  }
+
+  // DBT box
+  const dbtEl = document.getElementById('dbtBox');
+  const dbtHead = document.getElementById('dbtHead');
+  const dbtBody = document.getElementById('dbtBody');
+  if (selectedEmotions.length >= 2) {
+    const named = selectedEmotions.join(' and ');
+    if (hasOpposing(selectedEmotions)) {
+      dbtHead.textContent = 'Two things can be true at the same time.';
+      dbtHead.style.color = 'var(--purple)';
+      dbtEl.style.background = 'var(--purple-l)';
+      dbtEl.style.borderColor = 'var(--purple-b)';
+      dbtBody.textContent = `Feeling ${named} — these feelings don't cancel each other out. They're not contradictions. They can all be real and valid at the same moment. Your feelings don't need to make sense to anyone else right now. They're just honest.`;
+    } else {
+      dbtHead.textContent = 'Holding more than one feeling is completely normal.';
+      dbtHead.style.color = 'var(--teal)';
+      dbtEl.style.background = 'var(--teal-l)';
+      dbtEl.style.borderColor = 'var(--teal-b)';
+      dbtBody.textContent = `Feeling ${named} at the same time makes sense. Emotions aren't neat — they layer and overlap. All of these are valid.`;
+    }
+    dbtEl.classList.add('show');
+  } else {
+    dbtEl.classList.remove('show');
+  }
+
+  document.getElementById('nextBtn0').disabled = selectedEmotions.length === 0;
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 1 — HOOK
+// ═══════════════════════════════════════════════════════
+function renderHook(wrap) {
+  wrap.innerHTML = `
+    <div class="chip red">The hook</div>
+    <h1 class="screen-title">You're on the bus home.<br>The <em>WhatsApp drops.</em></h1>
+    <p class="body-text">It's 5pm. You're exhausted from the day. You open your class group and someone's shared the maths test answers. You scan your own. Three wrong — including a section you thought you got right. The exam is in four days.</p>
+    <p class="body-text" style="margin-top:-10px">What happens in your body, in that exact moment?</p>
+
+    <div class="card bl-red">
+      <div class="card-eyebrow red">Fight</div>
+      <div class="card-title">You get angry. Immediately.</div>
+      <div class="card-body">"The teacher explained it wrong. This is unfair." Phone goes face down. You want to throw it. Your jaw is tight.</div>
+    </div>
+    <div class="card bl-amber">
+      <div class="card-eyebrow amber">Flight</div>
+      <div class="card-title">Your body tries to escape the feeling.</div>
+      <div class="card-body">You close the app. Open TikTok. Open the app again. Close it. Heart rate up. You can't be with it — every part of you wants out.</div>
+    </div>
+    <div class="card bl-navy">
+      <div class="card-eyebrow navy">Freeze</div>
+      <div class="card-title">You go completely still and blank.</div>
+      <div class="card-body">You stare at the screen. Nothing. You feel nothing — or everything — and you can't move. You sit with it for the whole commute home.</div>
+    </div>
+
+    <div class="callout warm">
+      "Fight. Flight. Freeze. This isn't weakness or drama. This is your brain doing exactly what it was built to do — it perceived a threat and it responded. The problem is it cannot tell the difference between a lion on the road and a maths test in four days."
+    </div>
+    <p class="body-text" style="margin-top:6px">That WhatsApp message — your brain processed it as <strong>danger</strong>. And danger always gets the same full-body response. That's what we're going to understand today.</p>
+
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(0)">← Back</button>
+      <button class="btn-next" onclick="goTo(2)">I recognise this →</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 2 — ENERGY MAP
+// ═══════════════════════════════════════════════════════
+function renderEnergyMap(wrap) {
+  wrap.innerHTML = `
+    <div class="chip amber">Your energy right now</div>
+    <h1 class="screen-title">What does your life look like <span class="c-teal">this exam season?</span></h1>
+    <p class="body-text">Before we explain why your brain does what it does, let's see what you're actually working with. Fill this in honestly.</p>
+
+    <div class="emap">
+      <div class="emap-title">Your Energy Map</div>
+      <div class="emap-sub">For each area: does it give (+) or drain (–) your energy? How much energy is going into it?</div>
+      ${[
+        { area:'Academics', val:80, sign:'+' },
+        { area:'Sleep',     val:20, sign:'-' },
+        { area:'Friends',   val:15, sign:'+' },
+        { area:'Movement',  val:5,  sign:'+' },
+        { area:'Home / Family', val:30, sign:'+' },
+        { area:'Rest / things you enjoy', val:5, sign:'+' },
+        { area:'custom', val:0, sign:'+', custom:true },
+      ].map((r,i) => `
+        <div class="em-row" data-area="${r.area}">
+          <div class="em-row-name">${r.custom ? `<input type="text" placeholder="Add your own area…" oninput="this.closest('.em-row').dataset.area=this.value||'custom'">` : r.area}</div>
+          <div class="em-toggle">
+            <button class="${r.sign==='+'?'ap':''}" onclick="emToggle(this,'+')">+</button>
+            <button class="${r.sign==='-'?'am':''}" onclick="emToggle(this,'-')">–</button>
+          </div>
+          <div class="em-slider-row">
+            <span class="em-slider-label">Energy in</span>
+            <input type="range" class="em-slider" min="0" max="100" value="${r.val}" oninput="this.closest('.em-row').querySelector('.em-pct').textContent=this.value+'%'">
+            <span class="em-pct">${r.val}%</span>
+          </div>
+        </div>`).join('')}
+      <button class="btn-cta teal" style="width:100%;justify-content:center;margin-top:16px" onclick="showMapSuggestions()">Show me what my map says →</button>
+      <div class="em-suggestions" id="emSugs">
+        <div class="em-sug-head">📊 Based on your map</div>
+        <div id="emSugItems"></div>
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(1)">← Back</button>
+      <button class="btn-next" onclick="goTo(3)">Now let's understand why →</button>
+    </div>`;
+}
+
+function emToggle(btn, sign) {
+  const tog = btn.closest('.em-toggle');
+  tog.querySelectorAll('button').forEach(b => b.classList.remove('ap','am'));
+  btn.classList.add(sign === '+' ? 'ap' : 'am');
+}
+
+function showMapSuggestions() {
+  const rows = document.querySelectorAll('.em-row');
+  const data = {};
+  rows.forEach(r => {
+    const area = r.dataset.area;
+    if (!area || area === 'custom') return;
+    const val = parseInt(r.querySelector('.em-slider').value);
+    const plus = r.querySelector('.em-toggle button:first-child').classList.contains('ap');
+    data[area] = { val, drain: !plus };
+  });
+
+  const sugs = [];
+  if (data['Academics'] && data['Academics'].val >= 70) {
+    sugs.push({ cls:'c-red', area:'Academics is taking up most of your energy', body:'That makes sense — exams are real. But even a 15-minute break each day that isn\'t studying changes the cortisol picture. Your brain needs to switch fuel sources. What\'s one small thing you could protect daily?' });
+  }
+  if (data['Sleep'] && (data['Sleep'].val <= 30 || data['Sleep'].drain)) {
+    sugs.push({ cls:'c-red', area:'Sleep needs urgent attention', body:'This is the most important one. Hippo consolidates everything you study during sleep. Low or negative sleep means studying hard and storing little. Even one more hour tonight makes a measurable difference.' });
+  }
+  if (data['Movement'] && data['Movement'].val <= 15) {
+    sugs.push({ cls:'c-amber', area:'Movement is very low', body:'Movement is one of the fastest ways to lower cortisol and activate Vagus. Even 10 minutes of walking between study sessions changes the chemistry of the session that follows.' });
+  }
+  if (data['Rest / things you enjoy'] && data['Rest / things you enjoy'].val <= 10) {
+    sugs.push({ cls:'c-purple', area:'Rest and enjoyment are nearly zero', body:'Your brain needs recovery the same way muscles do. Even 20 minutes of something that gives back — music, a walk, a conversation — changes the stress picture.' });
+  }
+  if (data['Home / Family'] && data['Home / Family'].drain) {
+    sugs.push({ cls:'c-purple', area:'Home feels draining right now', body:'Managing two very different worlds takes real energy, even when nothing dramatic is happening. Is there one small way to create a moment of calm or connection at home this week?' });
+  }
+  if (sugs.length === 0) {
+    sugs.push({ cls:'c-teal', area:'Your map looks more balanced than most', body:'That\'s a real advantage. The question is whether you can protect that balance under pressure. What\'s the one circle most at risk of going to zero first — and how could you protect it?' });
+  }
+
+  const container = document.getElementById('emSugItems');
+  container.innerHTML = sugs.map(s => `
+    <div class="em-sug-item ${s.cls}">
+      <div class="em-sug-area ${s.cls}">${s.area}</div>
+      ${s.body}
+    </div>`).join('');
+  document.getElementById('emSugs').classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 3 — BRAIN SCIENCE
+// ═══════════════════════════════════════════════════════
+function renderBrainScience(wrap) {
+  const chars = [
+    { icon:'🔴', name:'Amy — the Amygdala',             col:'var(--red)',    text:'Your alarm system. Fires first, asks questions later. She cannot tell the difference between a lion and a maths paper. To Amy, a perceived threat is a real threat. She\'s trying to protect you — she just doesn\'t know it\'s an exam.' },
+    { icon:'🧠', name:'The Professor — Prefrontal Cortex', col:'var(--purple)', text:'Your thinking brain. The CEO. Plans, decides, reasons, stays calm. But the moment Amy fires — The Professor goes on holiday. Completely offline. That\'s why you blank mid-exam. That\'s why you say things under pressure you wouldn\'t normally say. It\'s not you. It\'s Amy taking over.' },
+    { icon:'💊', name:'The Fuel Twins — Cortisol & Adrenaline', col:'var(--amber)', text:'When Amy fires, she floods your body with these. Think energy drink: quick boost, racing heart, tunnel vision. Useful for a real physical threat. In an exam room? Working against you. And if they run on tap for weeks — like your energy map may have just shown — they start damaging Hippo.' },
+    { icon:'🦛', name:'Hippo — the Hippocampus',         col:'var(--navy)',   text:'Your memory keeper. Sleep is when Hippo converts what you studied into long-term memory. Too much cortisol over too long damages Hippo. Pull an all-nighter before an exam and you\'re actively erasing the work you already did. Sleep is on the planner every single day for a reason.' },
+    { icon:'🌿', name:'Vagus — the Calm Highway',        col:'var(--teal)',   text:'The vagus nerve runs from your brain through your whole body. It is your brake pedal. Slow breathing, movement, safe connection with people — all of these activate Vagus and calm Amy\'s alarm. Every regulation tool in this course works by reaching Vagus.' },
+  ];
+
+  wrap.innerHTML = `
+    <div class="chip teal">Who's running the show</div>
+    <h1 class="screen-title">Meet the crew <em>inside your head.</em></h1>
+    <p class="body-text">Your brain has characters. Once you know their names, you'll recognise them — in an exam room, in an argument, on a bus with a bad WhatsApp message.</p>
+    <button class="btn-reveal" id="revealBtn" onclick="revealChars()">Meet them →</button>
+    <div class="brain-chars" id="bchars">
+      ${chars.map((c,i) => `
+        <div class="bchar" id="bc${i}">
+          <span class="bchar-icon">${c.icon}</span>
+          <div>
+            <div class="bchar-name" style="color:${c.col}">${c.name}</div>
+            <div class="bchar-text">${c.text}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="callout teal" id="reframe" style="display:none">
+      <strong style="font-style:normal;color:var(--teal)">The reframe:</strong> Stress isn't your enemy. Cortisol in a short burst actually sharpens focus. That racing heart before an exam? It can be fuel — not fire. The problem is only when the alarm never switches off. That's what we're going to learn to manage.
+    </div>
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(2)">← Back</button>
+      <button class="btn-next" id="nextBtn3" onclick="goTo(4)" disabled>Test what you know →</button>
+    </div>`;
+}
+
+function revealChars() {
+  document.getElementById('revealBtn').style.display = 'none';
+  const total = document.querySelectorAll('.bchar').length;
+  for (let i = 0; i < total; i++) {
+    setTimeout(() => {
+      const el = document.getElementById('bc' + i);
+      if (el) el.classList.add('show');
+      if (i === total - 1) {
+        setTimeout(() => {
+          const rf = document.getElementById('reframe');
+          if (rf) rf.style.display = 'block';
+          const nb = document.getElementById('nextBtn3');
+          if (nb) nb.disabled = false;
+        }, 300);
+      }
+    }, i * 320);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// SCENARIO RENDERER
+// ═══════════════════════════════════════════════════════
+function renderScenario(wrap, sc, currentStep, nextStep, badge) {
+  const letters = ['A','B','C','D'];
+  wrap.innerHTML = `
+    <div class="chip purple">${badge}</div>
+    <h1 class="screen-title">What's really <em>happening here?</em></h1>
+    <p class="body-text">Read carefully. Choose the most accurate response.</p>
+    <div class="scenario">
+      <div class="scenario-head">
+        <div class="scenario-label">${sc.label}</div>
+        <div class="scenario-title">${sc.title}</div>
+      </div>
+      <div class="scenario-story">${sc.story}</div>
+      <div class="scenario-q">${sc.q}</div>
+      <div class="scenario-choices">
+        ${sc.choices.map((c,i) => `
+          <button class="choice" onclick="pickChoice(this,${i},${sc.correct},${currentStep},${nextStep})">
+            <span class="choice-letter">${letters[i]}</span>${c.t}
+          </button>`).join('')}
+      </div>
+      <div class="scenario-feedback" id="scFb">
+        <div id="scFbTitle"></div>
+        <div class="fb-body" id="scFbBody"></div>
+      </div>
+    </div>
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(${currentStep - 1})">← Back</button>
+      <button class="btn-next" id="scNext" onclick="goTo(${nextStep})" disabled>Next →</button>
+    </div>`;
+}
+
+function pickChoice(btn, idx, correctIdx, currentStep, nextStep) {
+  const choices = btn.closest('.scenario-choices').querySelectorAll('.choice');
+  choices.forEach(c => { c.disabled = true; c.setAttribute('disabled',''); });
+
+  const sc = content[grade][`s${currentStep - 3}`] ||
+             content[grade][`s${currentStep === 4 ? 1 : currentStep === 7 ? 2 : 3}`];
+  const chosen = sc ? sc.choices[idx] : null;
+
+  btn.classList.add(idx === correctIdx ? 'correct' : 'wrong');
+  choices.forEach((c,i) => {
+    if (i !== idx) c.classList.add('dimmed');
+  });
+  if (idx !== correctIdx) {
+    choices[correctIdx].classList.remove('dimmed');
+    choices[correctIdx].classList.add('correct');
+  }
+
+  const fbEl = document.getElementById('scFb');
+  const fbTitle = document.getElementById('scFbTitle');
+  const fbBody = document.getElementById('scFbBody');
+
+  if (idx === correctIdx) {
+    fbTitle.innerHTML = '<div class="fb-correct">Correct!</div>';
+  } else {
+    fbTitle.innerHTML = '<div class="fb-wrong">Not quite — here\'s why:</div>';
+  }
+  fbBody.textContent = chosen ? chosen.fb : '';
+  fbEl.classList.add('show');
+  document.getElementById('scNext').disabled = false;
+}
+
+// Helper to get scenario data by step
+function getScenarioForStep(s) {
+  const map = { 4: 's1', 7: 's2', 9: 's3' };
+  return content[grade][map[s]];
+}
+
+// Override renderScenario calls to use proper data
+const _origRender = renderStep;
+// We'll re-route the scenario picker inline — update pickChoice:
+function getScByStep(s) {
+  if (s === 4) return content[grade].s1;
+  if (s === 7) return content[grade].s2;
+  if (s === 9) return content[grade].s3;
+  return null;
+}
+
+// Patch pickChoice to look up data cleanly
+window.pickChoice = function(btn, idx, correctIdx, currentStep, nextStep) {
+  const choices = btn.closest('.scenario-choices').querySelectorAll('.choice');
+  choices.forEach(c => { c.disabled = true; });
+
+  const sc = getScByStep(currentStep);
+  const chosen = sc ? sc.choices[idx] : null;
+
+  btn.classList.add(idx === correctIdx ? 'correct' : 'wrong');
+  choices.forEach((c,i) => {
+    if (i !== idx) c.classList.add('dimmed');
+  });
+  if (idx !== correctIdx) {
+    choices[correctIdx].classList.remove('dimmed');
+    choices[correctIdx].classList.add('correct');
+  }
+
+  const fbEl  = document.getElementById('scFb');
+  const fbTitle = document.getElementById('scFbTitle');
+  const fbBody  = document.getElementById('scFbBody');
+
+  fbTitle.innerHTML = idx === correctIdx
+    ? '<div class="fb-correct">Correct!</div>'
+    : '<div class="fb-wrong">Not quite — here\'s why:</div>';
+  fbBody.textContent = chosen ? chosen.fb : '';
+  fbEl.classList.add('show');
+  document.getElementById('scNext').disabled = false;
+};
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 5 — REGULATION
+// ═══════════════════════════════════════════════════════
+function renderRegulation(wrap) {
+  wrap.innerHTML = `
+    <div class="chip teal">Regulation tools</div>
+    <h1 class="screen-title">What you can actually <em>do about it.</em></h1>
+    <p class="body-text">These tools work — but only if you've practised them before the moment you need them. Try the first one right now.</p>
+
+    <div class="breath-wrap">
+      <div class="chip teal">Box Breathing — 4·4·4·4</div>
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:4px">The direct route to Vagus. Do this at your desk, silently. Nobody needs to know.</p>
+      <div class="breath-phase" id="bPhase">Press start when you're ready</div>
+      <div class="breath-ring-wrap">
+        <div class="breath-ring" id="bRing">
+          <div class="breath-num" id="bNum">4</div>
+          <div class="breath-word" id="bWord">Ready</div>
+        </div>
+      </div>
+      <button class="breath-start-btn" id="bBtn" onclick="startBreath()">Start breathing</button>
+      <div class="breath-done" id="bDone">✓ You just activated Vagus. Notice anything? Even slightly — that's your brake pedal.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card bl-purple">
+      <div class="card-eyebrow purple">Tool 2 — Before the exam</div>
+      <div class="card-title">5-4-3-2-1 Grounding</div>
+      <div class="card-body">Outside the venue, people comparing notes — that panic is contagious. Ground yourself back: <strong>5</strong> things you see · <strong>4</strong> you feel · <strong>3</strong> you hear · <strong>2</strong> you smell · <strong>1</strong> you taste. By taste, you're back in your own body.</div>
+    </div>
+    <div class="card bl-amber">
+      <div class="card-eyebrow amber">Tool 3 — Mid-exam blank</div>
+      <div class="card-title">Skip it. Move. Breathe.</div>
+      <div class="card-body">Going blank on a question? Draw an arrow and physically skip to the next one. The movement interrupts the freeze. Then box breathe for two rounds. <strong>You don't need to feel calm. You just need to act.</strong></div>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(4)">← Back</button>
+      <button class="btn-next" onclick="goTo(6)">Wellness practice →</button>
+    </div>`;
+}
+
+// Breathing logic
+const bPhases = ['Breathe in','Hold','Breathe out','Hold'];
+function startBreath() {
+  if (breathActive) return;
+  breathActive = true; breathPhase = 0; breathCycles = 0;
+  document.getElementById('bBtn').style.display = 'none';
+  doBreathPhase();
+}
+function doBreathPhase() {
+  const ring = document.getElementById('bRing');
+  const phase = document.getElementById('bPhase');
+  const num   = document.getElementById('bNum');
+  const word  = document.getElementById('bWord');
+  if (!ring) { breathActive = false; return; }
+  phase.textContent = bPhases[breathPhase];
+  word.textContent  = bPhases[breathPhase];
+  ring.className = 'breath-ring';
+  if (breathPhase === 0) ring.classList.add('expand');
+  else if (breathPhase === 1) ring.classList.add('hold');
+  else if (breathPhase === 2) ring.classList.add('shrink');
+  else ring.classList.add('hold');
+  breathCount = 4;
+  num.textContent = breathCount;
+  breathTimer = setInterval(() => {
+    breathCount--;
+    const n = document.getElementById('bNum');
+    if (n) n.textContent = breathCount;
+    if (breathCount <= 0) {
+      clearInterval(breathTimer);
+      breathPhase = (breathPhase + 1) % 4;
+      if (breathPhase === 0) { breathCycles++; }
+      if (breathCycles >= 3) { endBreath(); return; }
+      doBreathPhase();
+    }
+  }, 1000);
+}
+function endBreath() {
+  breathActive = false;
+  const p = document.getElementById('bPhase');
+  const r = document.getElementById('bRing');
+  const d = document.getElementById('bDone');
+  if (p) p.textContent = 'Three boxes done.';
+  if (r) r.className = 'breath-ring';
+  if (d) d.classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 6 — WELLNESS PRACTICE 1
+// ═══════════════════════════════════════════════════════
+function renderWP1(wrap, g) {
+  wrap.innerHTML = `
+    <div class="chip pink">${g.wp1.chip}</div>
+    <h1 class="screen-title">${g.wp1.title}</h1>
+    <div id="wp1body"></div>
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(5)">← Back</button>
+      <button class="btn-next" onclick="goTo(7)">Next scenario →</button>
+    </div>`;
+  if (g.wp1.type === 'glitter') buildGlitterJar(document.getElementById('wp1body'));
+  else buildViz(document.getElementById('wp1body'), g);
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 8 — EXAM STRATEGY
+// ═══════════════════════════════════════════════════════
+function renderExamStrategy(wrap) {
+  wrap.innerHTML = `
+    <div class="chip navy">Exam day</div>
+    <h1 class="screen-title">A system beats <em>panic</em> every time.</h1>
+    <p class="body-text">These are the practical moves that change how your exam day actually feels — not just how you study for it.</p>
+    <div class="strategy-grid">
+      <div class="strat-card"><div class="strat-num" style="color:var(--red)">01</div><div class="strat-title">Headphones Outside</div><div class="strat-body">Don't walk into the comparison spiral at the gate. Headphones on. Your song. Your state. Music activates Vagus. Protect your energy before you go in.</div></div>
+      <div class="strat-card"><div class="strat-num" style="color:var(--teal)">02</div><div class="strat-title">Marks Per Minute</div><div class="strat-body">2 marks = 1 minute. Write this in the margin before you start. Time panic spirals when you have no plan. The plan is the tool.</div></div>
+      <div class="strat-card"><div class="strat-num" style="color:var(--amber)">03</div><div class="strat-title">Sleep Is the Work</div><div class="strat-body">Hippo consolidates memory during sleep. An all-nighter erases what you already studied. Wellness on the planner every day — not just weekends.</div></div>
+      <div class="strat-card"><div class="strat-num" style="color:var(--purple)">04</div><div class="strat-title">When You Go Blank</div><div class="strat-body">Skip it. Box breathe. Write anything. In that order. You don't need to feel calm first. The move creates the calm.</div></div>
+    </div>
+    <div class="cortisol-card">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px">Cortisol — two approaches to exam week</div>
+      <div class="cort-label"><span class="cort-name">No sleep · no breaks · studying until midnight every night</span><span class="cort-val" style="color:var(--red)">HIGH ↑</span></div>
+      <div class="cort-bar"><div class="cort-fill" style="width:88%;background:linear-gradient(90deg,var(--amber),var(--red))"></div></div>
+      <div class="cort-label"><span class="cort-name">Planned study · sleep · one restorative thing daily</span><span class="cort-val" style="color:var(--teal)">MANAGED ✓</span></div>
+      <div class="cort-bar"><div class="cort-fill" style="width:34%;background:linear-gradient(90deg,var(--teal),#0a9070)"></div></div>
+    </div>
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(7)">← Back</button>
+      <button class="btn-next" onclick="goTo(9)">Final scenario →</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 10 — WELLNESS PRACTICE 2
+// ═══════════════════════════════════════════════════════
+function renderWP2(wrap, g) {
+  wrap.innerHTML = `
+    <div class="chip pink">${g.wp2.chip}</div>
+    <h1 class="screen-title">${g.wp2.title}</h1>
+    <div id="wp2body"></div>
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(9)">← Back</button>
+      <button class="btn-next" onclick="goTo(11)">Reflection →</button>
+    </div>`;
+  if (g.wp2.type === 'bodyscan') buildBodyScan(document.getElementById('wp2body'));
+  else buildJournal(document.getElementById('wp2body'), g);
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 11 — REFLECTION
+// ═══════════════════════════════════════════════════════
+function renderReflection(wrap) {
+  wrap.innerHTML = `
+    <div class="chip sage">Reflection</div>
+    <h1 class="screen-title">One thing you're <em>taking with you.</em></h1>
+    <p class="body-text">You started this knowing something felt wrong under exam pressure. You're finishing it knowing what that something is — and with tools to work with it. Before you get your badge, write one thing.</p>
+    <label style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:10px">What's one thing you know now that you didn't know when you started?</label>
+    <textarea class="reflection-input" id="refInput" placeholder="Write anything — one sentence is enough…" oninput="document.getElementById('refNext').disabled=this.value.trim().length<6"></textarea>
+    <div class="btn-nav">
+      <button class="btn-back" onclick="goTo(10)">← Back</button>
+      <button class="btn-next" id="refNext" onclick="goTo(12)" disabled>Finish →</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 12 — BADGE
+// ═══════════════════════════════════════════════════════
+function renderBadge(wrap) {
+  wrap.innerHTML = `
+    <div class="badge-wrap">
+      <div class="badge-ring"><div class="badge-icon">🧠</div></div>
+      <div class="badge-title">Brain Aware</div>
+      <p class="badge-sub">You understand why your brain does what it does under pressure — and you have tools to work with it, not fight it.</p>
+      <div class="takeaways">
+        <div class="takeaway">Amy fires at perceived threats — exams, bad marks, WhatsApp messages. That's biology, not weakness.</div>
+        <div class="takeaway">The Professor goes offline when Amy fires. Regulation brings him back.</div>
+        <div class="takeaway">Your energy map showed what exam season costs. Recovery isn't wasted time — it's exam preparation.</div>
+        <div class="takeaway">Box breathing activates Vagus — your body's own brake pedal.</div>
+        <div class="takeaway">2 marks = 1 minute. Sleep consolidates. A system beats panic every time.</div>
+      </div>
+      <button class="btn-cta" onclick="restart()">Retake course</button>
+    </div>`;
+}
+
+function restart() {
+  grade = null; step = 0; selectedEmotions = [];
+  clearInterval(breathTimer); breathActive = false;
+  document.getElementById('view-course').style.display = 'none';
+  document.getElementById('hdr').classList.remove('show');
+  document.getElementById('prog').style.width = '0%';
+  document.getElementById('view-grade').style.display = 'flex';
+}
+
+// ═══════════════════════════════════════════════════════
+// GLITTER JAR — static reference (no canvas)
+// ═══════════════════════════════════════════════════════
+function buildGlitterJar(container) {
+  container.innerHTML = `
+    <p class="body-text" style="margin-bottom:16px">Think of your life as a glitter jar. Every piece of glitter is you — your thoughts, your feelings, your energy, your ideas.</p>
+
+    <div class="jar-wrap" style="text-align:left">
+      <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:20px">
+        <svg width="80" height="130" viewBox="0 0 80 130" style="flex-shrink:0">
+          <rect x="20" y="8" width="40" height="8" rx="2.5" fill="#8a9aaa"/>
+          <path d="M8 24 Q5 28 5 35 L5 112 Q5 120 14 120 L66 120 Q75 120 75 112 L75 35 Q75 28 72 24 Z" fill="rgba(90,140,200,0.09)" stroke="rgba(70,120,180,0.32)" stroke-width="1.5"/>
+          <circle cx="22" cy="108" r="3" fill="#b83030aa"/>
+          <circle cx="34" cy="104" r="2.5" fill="#0c7c60aa"/>
+          <circle cx="44" cy="109" r="3.5" fill="#a86010aa"/>
+          <circle cx="55" cy="105" r="2" fill="#6040b0aa"/>
+          <circle cx="28" cy="100" r="2" fill="#204898aa"/>
+          <circle cx="50" cy="100" r="3" fill="#9c3468aa"/>
+          <circle cx="38" cy="113" r="2.5" fill="#3a6e42aa"/>
+          <circle cx="60" cy="109" r="2" fill="#b83030aa"/>
+          <circle cx="18" cy="113" r="2" fill="#a86010aa"/>
+          <circle cx="42" cy="97" r="1.5" fill="#0c7c60aa"/>
+        </svg>
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--ink);margin-bottom:8px">When it settles — you can see clearly.</div>
+          <div style="font-size:13px;color:var(--ink2);line-height:1.7">You can think clearly. You can access what you know. You can feel calm. The glitter is all still there — it's just settled at the bottom.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:20px">
+        <svg width="80" height="130" viewBox="0 0 80 130" style="flex-shrink:0">
+          <rect x="20" y="8" width="40" height="8" rx="2.5" fill="#8a9aaa"/>
+          <path d="M8 24 Q5 28 5 35 L5 112 Q5 120 14 120 L66 120 Q75 120 75 112 L75 35 Q75 28 72 24 Z" fill="rgba(184,48,48,0.07)" stroke="rgba(184,48,48,0.3)" stroke-width="1.5"/>
+          <circle cx="30" cy="45" r="3" fill="#b83030bb"/>
+          <circle cx="55" cy="60" r="2.5" fill="#0c7c60bb"/>
+          <circle cx="20" cy="72" r="3.5" fill="#a86010bb"/>
+          <circle cx="62" cy="80" r="2" fill="#6040b0bb"/>
+          <circle cx="40" cy="50" r="3" fill="#204898bb"/>
+          <circle cx="15" cy="90" r="2" fill="#9c3468bb"/>
+          <circle cx="58" cy="40" r="2.5" fill="#3a6e42bb"/>
+          <circle cx="35" cy="90" r="3" fill="#b83030bb"/>
+          <circle cx="48" cy="75" r="2" fill="#a86010bb"/>
+          <circle cx="25" cy="58" r="2" fill="#0c7c60bb"/>
+          <circle cx="50" cy="95" r="1.5" fill="#6040b0bb"/>
+          <circle cx="68" cy="55" r="2.5" fill="#b83030bb"/>
+        </svg>
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--red);margin-bottom:8px">When it's shaken — nothing is clear.</div>
+          <div style="font-size:13px;color:var(--ink2);line-height:1.7">Long days. Studying under pressure. Commuting. Family expectations. Friendship stress. Sleep deprivation. The jar gets shaken — over and over. The glitter swirls. You can't see through it. You can't access what you know. That's not weakness. That's your brain under stress.</div>
+        </div>
+      </div>
+
+      <div style="padding:16px;background:var(--teal-l);border:1px solid var(--teal-b);border-radius:10px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--teal);margin-bottom:8px">What settles your glitter?</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.7">Every wellness dimension — physical, emotional, social, intellectual, spiritual, environmental, career — gives your glitter the chance to settle. <strong style="color:var(--ink)">Sleep settles it. Movement settles it. Connection with safe people settles it. Rest and creative time settle it.</strong><br><br>When all of these disappear during exam season and only studying remains, the jar stays shaken — even when you put the books down. You're studying through swirling glitter. The words go in, but you can't see clearly enough to store them properly.</div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// BODY SCAN
+// ═══════════════════════════════════════════════════════
+function buildBodyScan(container) {
+  container.innerHTML = `
+    <p class="body-text" style="margin-bottom:14px">Stress doesn't only live in your head — it sits in your body. Tight jaw. Raised shoulders. Held breath. This practice finds it and releases it. Click each step when you're ready to move on.</p>
+    <div class="bscan-wrap">
+      <div class="chip teal">Body Scan — 6 Steps</div>
+      <div class="bscan-steps">
+        ${[
+          ['Sit upright — feet flat on the floor.', 'Feel the weight of your feet pressing down. The ground is solid. Take one slow breath before you continue.'],
+          ['Notice your jaw.', 'Is it clenched? Let it drop very slightly. Part your lips a little. That release is tension you were holding without knowing it.'],
+          ['Notice your shoulders.', 'Are they creeping up near your ears? Let them drop. Roll them back once gently. Breathe in as they rise, out as they fall.'],
+          ['Notice your hands.', 'Are your fists slightly closed? Open your palms flat on your thighs. Feel the warmth of your own hands.'],
+          ['Three slow breaths — in for 4, out for 6.', 'The out-breath longer than the in-breath is one of the fastest ways to activate Vagus. Make the exhale feel long.'],
+          ['Check back in.', 'How does your body feel compared to when you started? Even 10% different? That\'s Vagus working. That\'s your glitter beginning to settle.'],
+        ].map((s,i) => `
+          <div class="bscan-step" id="bss${i}" onclick="activateScan(${i})">
+            <div class="bscan-num">${i+1}</div>
+            <div class="bscan-text">
+              <strong>${s[0]}</strong>
+              <div class="bscan-detail">${s[1]}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="bscan-done" id="bscanDone">✓ Done. A full body scan in under 3 minutes — and it can be done anywhere: at your desk before studying, outside the exam venue, or in bed when you can't sleep.</div>
+    </div>`;
+}
+
+function activateScan(n) {
+  for (let i = 0; i < 6; i++) {
+    const el = document.getElementById('bss' + i);
+    if (!el) continue;
+    el.classList.remove('active','done');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+  }
+  if (n === 5) setTimeout(() => {
+    const d = document.getElementById('bscanDone');
+    if (d) d.classList.add('show');
+  }, 600);
+}
+
+// ═══════════════════════════════════════════════════════
+// VISUALISATION
+// ═══════════════════════════════════════════════════════
+function buildViz(container, g) {
+  vizScenes = g.vizScenes; vizIdx = 0;
+  container.innerHTML = `
+    <p class="body-text" style="margin-bottom:14px">Read each line slowly. Let it land before you move on. Your brain responds to vivid imagined scenarios almost identically to real ones — which means you can reduce Amy's threat response before the actual day.</p>
+    <div class="viz-wrap">
+      <div class="viz-scene">
+        <div class="viz-text show" id="vizTxt">${vizScenes[0]}</div>
+      </div>
+      <div class="viz-nav" style="margin-top:14px">
+        <button class="viz-nav-btn" id="vizPrev" onclick="moveViz(-1)" disabled>← Back</button>
+        <div class="viz-dots" id="vizDots">${vizScenes.map((_,i) => `<div class="viz-dot${i===0?' active':''}"></div>`).join('')}</div>
+        <button class="viz-nav-btn primary" id="vizNext" onclick="moveViz(1)">Next →</button>
+      </div>
+      <div class="viz-complete" id="vizDone">✓ You've walked yourself through the exam before it happens. Your brain has filed this as a less threatening event. Do this again the night before and the morning of.</div>
+    </div>`;
+}
+
+function moveViz(dir) {
+  vizIdx = Math.max(0, Math.min(vizScenes.length - 1, vizIdx + dir));
+  const txt = document.getElementById('vizTxt');
+  const prev = document.getElementById('vizPrev');
+  const next = document.getElementById('vizNext');
+  const done = document.getElementById('vizDone');
+  const dots = document.querySelectorAll('.viz-dot');
+  if (txt) { txt.classList.remove('show'); setTimeout(() => { txt.textContent = vizScenes[vizIdx]; txt.classList.add('show'); }, 250); }
+  dots.forEach((d,i) => d.classList.toggle('active', i === vizIdx));
+  if (prev) prev.disabled = vizIdx === 0;
+  if (next) next.disabled = vizIdx === vizScenes.length - 1;
+  if (vizIdx === vizScenes.length - 1 && done) done.classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════
+// JOURNALLING
+// ═══════════════════════════════════════════════════════
+function buildJournal(container, g) {
+  container.innerHTML = `
+    <p class="body-text" style="margin-bottom:14px">You don't have to write perfectly. You don't have to share this. The act of writing it is the tool — not the quality of what you write.</p>
+    <div class="journal-wrap">
+      <div class="chip amber">Journal prompts</div>
+      <div class="journal-prompts">
+        ${g.journalPrompts.map((p,i) => `
+          <div class="journal-prompt">
+            <div class="jp-q">${i+1}. ${p.q}</div>
+            <textarea class="jp-input" placeholder="${p.ph}"></textarea>
+          </div>`).join('')}
+      </div>
+      <div class="callout amber" style="margin-top:12px;font-style:normal;font-size:13px">
+        <strong style="color:var(--amber);font-style:normal">When you're done:</strong> You don't have to keep this. Some people tear up what they write — that's completely valid. The value was in the writing, not the paper.
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
